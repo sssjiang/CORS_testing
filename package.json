@@ -1,0 +1,19 @@
+{
+  "name": "cors-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal two-origin CORS demo: A (localhost:3050) and B (localhost:3060)",
+  "main": "server.a.js",
+  "scripts": {
+    "start:a": "node server.a.js",
+    "start:b": "node server.b.js",
+    "start": "concurrently -k -n A,B -c green,blue \"node server.a.js\" \"node server.b.js\""
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+} 
